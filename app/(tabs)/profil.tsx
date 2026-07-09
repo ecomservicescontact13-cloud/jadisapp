@@ -223,20 +223,12 @@ export default function ProfilScreen() {
                     Mode sombre
                   </Text>
                 </View>
-                <View
-                  style={{
-                    paddingHorizontal: 8,
-                    paddingVertical: 4,
-                    borderRadius: 12,
-                    backgroundColor: "rgba(217,174,82,0.12)",
-                    borderWidth: 1,
-                    borderColor: Tokens.colors.gold[600],
-                  }}
-                >
-                  <Text style={{ fontFamily: "InterSemiBold", fontSize: 11, color: Tokens.colors.gold[700] }}>
-                    Bientôt
-                  </Text>
-                </View>
+                <Switch
+                  value={isDark}
+                  onValueChange={toggleTheme}
+                  trackColor={{ false: "rgba(1,45,29,0.15)", true: Tokens.colors.neo.primary }}
+                  thumbColor="#FFFFFF"
+                />
               </View>
             </NeoCard>
           </View>

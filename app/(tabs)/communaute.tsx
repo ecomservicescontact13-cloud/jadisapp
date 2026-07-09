@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { View, Text, ScrollView, useWindowDimensions, TextInput, Pressable } from "react-native";
+import { View, Text, ScrollView, useWindowDimensions, TextInput, Pressable, Share } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTokens } from "../../components/design/useTokens";
 import FallingJadeBackground from "../../components/FallingJadeBackground";
@@ -725,7 +725,15 @@ export default function CommunauteScreen() {
               variant="green"
               size="lg"
               icon={<JadeIcon variant="send" size={18} color={Tokens.colors.neo.primary} />}
-              onPress={() => {}}
+              onPress={async () => {
+                try {
+                  await Share.share({
+                    message: "Rejoins-moi sur Jadis, l'application de développement personnel et spirituel islamique : https://jadis.app",
+                  });
+                } catch (error) {
+                  console.error("Erreur de partage :", error);
+                }
+              }}
             />
           </View>
         </ScrollView>

@@ -98,6 +98,8 @@ export const Tokens = {
     rose: "#9B2335",
     gold: "#B0802A",
     jade: "#2C5E4A",
+    onLight: "#121211",
+    onDark: "#F7F4EC",
   },
   border: {
     subtle: "rgba(28, 28, 26, 0.08)",

@@ -10,6 +10,7 @@ import { useSubscriptionStore } from "../store/subscriptionStore";
 import { useRefletStore } from "../store/refletStore";
 import NeoButton from "./NeoButton";
 import JadeMascot from "./JadeMascot";
+import PressableScale from "./PressableScale";
 
 export default function FocusColere() {
   const Tokens = useTokens();
@@ -197,8 +198,9 @@ export default function FocusColere() {
       <NeoCard variant="soft" shadow="rose" contentStyle={{ padding: 20, alignItems: "center" }}>
         {/* Toggle Mode */}
         <View style={{ flexDirection: "row", gap: 10, marginBottom: 20, width: "100%" }}>
-          <Pressable
+          <PressableScale
             onPress={() => handleToggleMode("standard")}
+            scale={0.96}
             style={{
               flex: 1,
               paddingVertical: 8,
@@ -212,10 +214,11 @@ export default function FocusColere() {
             <Text style={{ fontFamily: "InterSemiBold", fontSize: 12, color: mode === "standard" ? "#FFFFFF" : Tokens.colors.rose[700] }}>
               Respiration simple
             </Text>
-          </Pressable>
+          </PressableScale>
 
-          <Pressable
+          <PressableScale
             onPress={() => handleToggleMode("omar")}
+            scale={0.96}
             style={{
               flex: 1,
               paddingVertical: 8,
@@ -234,7 +237,7 @@ export default function FocusColere() {
               Force d'Omar
             </Text>
             {!isOmarUnlocked && <JadeIcon variant="lock" size={10} color={Tokens.colors.rose[700]} />}
-          </Pressable>
+          </PressableScale>
         </View>
 
         {isActive ? (
