@@ -129,7 +129,7 @@ export default function HabitAddModal({
         <View style={styles.modal}>
           <View style={styles.header}>
             <Text style={styles.title}>Nouvelle habitude</Text>
-            <Pressable onPress={handleClose} style={styles.closeBtn}>
+            <Pressable onPress={handleClose} accessibilityLabel="Fermer" accessibilityRole="button" style={styles.closeBtn}>
               <JadeIcon variant="plus" size={18} color={Tokens.colors.neo.primary} />
             </Pressable>
           </View>

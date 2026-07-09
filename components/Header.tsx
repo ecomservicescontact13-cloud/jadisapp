@@ -69,6 +69,8 @@ export default function Header({
         {rightElement || (
           <Pressable
             onPress={onNotificationPress}
+            accessibilityLabel="Notifications"
+            accessibilityRole="button"
             style={{
               width: 40,
               height: 40,
