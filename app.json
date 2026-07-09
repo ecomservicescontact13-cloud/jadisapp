@@ -43,7 +43,8 @@
           "backgroundColor": "#FDF8F0"
         }
       ],
-      "expo-font"
+      "expo-font",
+      "@react-native-google-signin/google-signin"
     ],
     "experiments": {
       "typedRoutes": true

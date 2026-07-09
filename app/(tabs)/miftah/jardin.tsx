@@ -19,6 +19,8 @@ import {
 } from "../../../store/gardenStore";
 import { useMiftahStore } from "../../../store/miftahStore";
 import { GARDEN_REWARDS } from "../../../components/miftah/garden/gardenRewards";
+import HelpTooltip from "../../../components/design/HelpTooltip";
+import { useTutorialStore } from "../../../store/tutorialStore";
 
 const WORLD_ORDER: GardenWorldId[] = ["desert", "oasis", "garden"];
 
@@ -143,6 +145,8 @@ function OverviewScreen({
   const unlockWorld = useGardenStore((s) => s.unlockWorld);
   const keysBalance = useMiftahStore((s) => s.keysBalance);
   const spendKeys = useMiftahStore((s) => s.spendKeys);
+  const { hasSeenJardin, setHasSeenJardin, skipAllTutorials } = useTutorialStore();
+  const router = useRouter();
 
   const handleUnlock = (worldId: GardenWorldId) => {
     const cost = WORLD_KEY_COSTS[worldId];
@@ -183,6 +187,19 @@ function OverviewScreen({
           </View>
         </View>
       </ScrollView>
+      <HelpTooltip
+        visible={!hasSeenJardin}
+        title="Le Jardin Spirituel"
+        description="Ici, tes efforts se transforment en fleurs et en oasis ! Utilise les clés et les graines gagnées grâce à tes leçons Miftah pour déverrouiller et faire grandir trois mondes : le Désert, l'Oasis et le Jardin."
+        stepText="4/5"
+        icon="jardin"
+        colorTheme="jade"
+        onNext={() => {
+          setHasSeenJardin(true);
+          router.push("/(tabs)/communaute" as any);
+        }}
+        onDismiss={skipAllTutorials}
+      />
     </SafeAreaView>
   );
 }

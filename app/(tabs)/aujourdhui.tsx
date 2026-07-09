@@ -23,6 +23,8 @@ import { usePrayerStore } from "../../store/prayerStore";
 import { useRefletAutoSync } from "../../hooks/useRefletAutoSync";
 import { useRefletStore } from "../../store/refletStore";
 import { useCardsStore } from "../../store/cardsStore";
+import HelpTooltip from "../../components/design/HelpTooltip";
+import { useTutorialStore } from "../../store/tutorialStore";
 
 const FRACTALS = [
   {
@@ -65,6 +67,7 @@ export default function AujourdhuiScreen() {
   const { habits } = useHabitStore();
   const { ownedCards } = useCardsStore();
   const { showFajrAlarm, showDhikrCounter, showFocusColere, showRituelSoir } = useRefletStore();
+  const { hasSeenToday, setHasSeenToday, skipAllTutorials } = useTutorialStore();
 
   const fractal = FRACTALS[new Date().getDate() % FRACTALS.length];
   const greeting = getGreeting();
@@ -375,6 +378,19 @@ export default function AujourdhuiScreen() {
             </PressableScale>
           </View>
         </ScrollView>
+        <HelpTooltip
+          visible={!hasSeenToday}
+          title="Ton rituel quotidien"
+          description="Bienvenue sur Jadis ! C'est ici que tu suis tes prières quotidiennes, tes habitudes personnalisées (que tu crées toi-même) et ta Niyyah (intention du jour)."
+          stepText="1/5"
+          icon="prayer"
+          colorTheme="jade"
+          onNext={() => {
+            setHasSeenToday(true);
+            router.push("/(tabs)/reflet" as any);
+          }}
+          onDismiss={skipAllTutorials}
+        />
       </SafeAreaView>
     </View>
   );

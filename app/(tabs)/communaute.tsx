@@ -19,6 +19,8 @@ import { useSubscriptionStore } from "../../store/subscriptionStore";
 import { useCommunityStore, CURRENT_USER, Buddy } from "../../store/communityStore";
 import { useRefletStore } from "../../store/refletStore";
 import { RefletDomain } from "../../types/reflet";
+import HelpTooltip from "../../components/design/HelpTooltip";
+import { useTutorialStore } from "../../store/tutorialStore";
 
 function useBelieverCount() {
   return useMemo(() => {
@@ -36,6 +38,7 @@ export default function CommunauteScreen() {
   const { width } = useWindowDimensions();
   const compact = width < 360;
   const believerCount = useBelieverCount();
+  const { hasSeenCommunaute, setHasSeenCommunaute, skipAllTutorials } = useTutorialStore();
 
   const [activeTab, setActiveTab] = useState<CommunityTab>("groups");
   
@@ -742,6 +745,18 @@ export default function CommunauteScreen() {
           onClose={() => setChatVisible(false)}
           roomId={chatRoomId}
           roomName={chatRoomName}
+        />
+        <HelpTooltip
+          visible={hasPremiumAccess && !hasSeenCommunaute}
+          title="L'Oumma Jadis"
+          description="Félicitations, tu as terminé le guide de l'application ! C'est ici que tu peux rejoindre de petits groupes de soutien de 3 à 5 personnes sur les mêmes thèmes que toi, ou trouver un 'Buddy' du même archetype pour cheminer ensemble."
+          stepText="5/5"
+          icon="community"
+          colorTheme="jade"
+          onNext={() => {
+            setHasSeenCommunaute(true);
+          }}
+          onDismiss={skipAllTutorials}
         />
       </SafeAreaView>
     </View>
