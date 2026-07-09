@@ -3,6 +3,10 @@
 # dependencies
 node_modules/
 
+# Local screenshot tooling
+.tmp-screenshot/
+.venv-screenshot/
+
 # Expo
 .expo/
 dist/
@@ -39,3 +43,13 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Python Venv for cards
+.venv-cards/
+
+# PID and log files
+.expo-web.pid
+*.log
+
+# Temp WebBridge files
+tmp-webbridge-*.json

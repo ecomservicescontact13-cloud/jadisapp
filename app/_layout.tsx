@@ -1,30 +1,41 @@
-import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
-import 'react-native-reanimated';
+import { useEffect } from "react";
+import { Stack } from "expo-router";
+import { useFonts } from "expo-font";
+import * as SplashScreen from "expo-splash-screen";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
+import "react-native-reanimated";
+import RegularitySync from "../components/RegularitySync";
+import { requestNotificationPermissions, schedulePeriodicReminders } from "../services/notifications";
+import { initializeRevenueCat } from "../services/revenueCat";
+import { useSubscriptionStore } from "../store/subscriptionStore";
 
-import { useColorScheme } from '@/components/useColorScheme';
+import {
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_600SemiBold,
+} from "@expo-google-fonts/inter";
+import {
+  Merriweather_400Regular,
+  Merriweather_700Bold,
+} from "@expo-google-fonts/merriweather";
+import { Amiri_400Regular, Amiri_700Bold } from "@expo-google-fonts/amiri";
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router';
-
-export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
-  initialRouteName: '(tabs)',
-};
-
-// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+    Inter: Inter_400Regular,
+    InterMedium: Inter_500Medium,
+    InterSemiBold: Inter_600SemiBold,
+    Merriweather: Merriweather_400Regular,
+    MerriweatherMedium: Merriweather_400Regular,
+    MerriweatherSemiBold: Merriweather_700Bold,
+    MerriweatherBold: Merriweather_700Bold,
+    Amiri: Amiri_400Regular,
+    AmiriBold: Amiri_700Bold,
   });
 
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
   useEffect(() => {
     if (error) throw error;
   }, [error]);
@@ -35,22 +46,43 @@ export default function RootLayout() {
     }
   }, [loaded]);
 
+  useEffect(() => {
+    async function initNotifications() {
+      try {
+        const granted = await requestNotificationPermissions();
+        if (granted) {
+          await schedulePeriodicReminders();
+        }
+      } catch (err) {
+        console.warn("Erreur lors de l'initialisation des notifications :", err);
+      }
+    }
+    initNotifications();
+  }, []);
+
+  useEffect(() => {
+    async function initBilling() {
+      await initializeRevenueCat();
+      try {
+        await useSubscriptionStore.getState().checkSubscriptionStatus();
+      } catch (err) {
+        console.warn("Erreur de synchronisation d'abonnement :", err);
+      }
+    }
+    initBilling();
+  }, []);
+
   if (!loaded) {
     return null;
   }
 
-  return <RootLayoutNav />;
-}
-
-function RootLayoutNav() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+    <SafeAreaProvider>
+      <RegularitySync />
+      <StatusBar style="auto" />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
       </Stack>
-    </ThemeProvider>
+    </SafeAreaProvider>
   );
 }

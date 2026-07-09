@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JADIS — Aurora Jade</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #FDF8F0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: system-ui, sans-serif;
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 30% 20%, rgba(232,245,238,0.8) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(255,240,243,0.6) 0%, transparent 45%),
+                  radial-gradient(ellipse at 50% 50%, rgba(245,230,200,0.4) 0%, transparent 60%),
+                  #FDF8F0;
+    }
+    .aurora {
+      position: absolute;
+      inset: -50%;
+      background:
+        radial-gradient(circle at 30% 50%, rgba(74, 222, 128, 0.12) 0%, transparent 35%),
+        radial-gradient(circle at 70% 50%, rgba(245, 61, 120, 0.10) 0%, transparent 35%),
+        radial-gradient(circle at 50% 60%, rgba(212, 165, 116, 0.10) 0%, transparent 40%);
+      filter: blur(60px);
+      animation: aurora-drift 18s ease-in-out infinite alternate;
+    }
+    .aurora-2 {
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(ellipse at 20% 40%, rgba(72, 176, 142, 0.14) 0%, transparent 40%),
+        radial-gradient(ellipse at 80% 60%, rgba(245, 61, 120, 0.08) 0%, transparent 40%);
+      filter: blur(80px);
+      animation: aurora-drift 24s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes aurora-drift {
+      0% { transform: translate(-5%, -5%) rotate(0deg) scale(1); }
+      50% { transform: translate(5%, 3%) rotate(3deg) scale(1.05); }
+      100% { transform: translate(-3%, 5%) rotate(-2deg) scale(1.02); }
+    }
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #292524;
+    }
+    .content h1 {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .content p {
+      color: #78716C;
+      font-size: 0.9rem;
+    }
+    .stone {
+      width: 120px;
+      height: 100px;
+      background: linear-gradient(135deg, #9DD5BF 0%, #72C0A3 50%, #3A8F72 100%);
+      border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%;
+      margin: 0 auto 2rem;
+      box-shadow: 0 20px 60px rgba(35,90,71,0.18);
+      animation: stone-float 4s ease-in-out infinite;
+    }
+    @keyframes stone-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="aurora"></div>
+    <div class="aurora-2"></div>
+    <div class="content">
+      <div class="stone"></div>
+      <h1>Aurora Jade</h1>
+      <p>Halo organique en mouvement permanent — subtil, profond, vivant.</p>
+    </div>
+  </div>
+</body>
+</html>

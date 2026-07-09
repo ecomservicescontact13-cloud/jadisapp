@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JADIS — Floating Sparkles</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #FDF8F0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: system-ui, sans-serif;
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 50% 100%, rgba(232,245,238,0.5) 0%, transparent 50%), #FDF8F0;
+    }
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #292524;
+      z-index: 2;
+    }
+    .content h1 { font-size: 1.5rem; font-weight: 300; letter-spacing: 0.05em; }
+    .content p { color: #78716C; font-size: 0.85rem; margin-top: 0.5rem; }
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(1px);
+      opacity: 0;
+      animation: float-up 12s linear infinite;
+    }
+    @keyframes float-up {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.4);
+        opacity: 0;
+      }
+      10% { opacity: var(--max-opacity); }
+      90% { opacity: var(--max-opacity); }
+      100% {
+        transform: translateY(-110vh) translateX(var(--drift)) scale(0.2);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="content">
+      <h1>Lucioles flottantes</h1>
+      <p>Particules jade et dorées qui montent doucement.</p>
+    </div>
+  </div>
+  <script>
+    const stage = document.getElementById('stage');
+    const colors = ['#C5E8D8', '#E8D0A0', '#9DD5BF', '#FFD9E2'];
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      const size = 3 + Math.random() * 5;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = 100 + Math.random() * 20 + '%';
+      s.style.background = colors[Math.floor(Math.random() * colors.length)];
+      s.style.boxShadow = `0 0 ${6 + Math.random() * 8}px ${s.style.background}`;
+      s.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+      s.style.setProperty('--max-opacity', 0.3 + Math.random() * 0.4);
+      s.style.animationDelay = Math.random() * 12 + 's';
+      s.style.animationDuration = (10 + Math.random() * 8) + 's';
+      stage.appendChild(s);
+    }
+  </script>
+</body>
+</html>

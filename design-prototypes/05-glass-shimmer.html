@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JADIS — Glass Shimmer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #FDF8F0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, sans-serif;
+    }
+    .card {
+      position: relative;
+      width: 320px;
+      padding: 28px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(72,176,142,0.12);
+      box-shadow: 0 4px 24px rgba(35,90,71,0.06);
+      overflow: hidden;
+    }
+    .shimmer {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 7s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 80%, 100% { left: -100%; }
+      90% { left: 150%; }
+    }
+    .card h2 {
+      color: #292524;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      color: #57534E;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245,61,120,0.1);
+      color: #F53D78;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="shimmer"></div>
+    <h2>Intention du jour</h2>
+    <p>Baisser le regard avec douceur et conscience.</p>
+    <span class="badge">NIYYAH</span>
+  </div>
+</body>
+</html>

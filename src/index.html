@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JADIS — Le premier écosystème de développement personnel islamique. Transforme tes prières et ton introspection en un jardin visuel unique." />
+  <title>JADIS — Ton jardin spirituel</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          },
+          colors: {
+            jade: {
+              50: '#f0f9f4',
+              100: '#dbf0e3',
+              200: '#b9e0cb',
+              300: '#8bc9ad',
+              400: '#5aaa8a',
+              500: '#3a8f6d',
+              600: '#2a7356',
+              700: '#235c46',
+              800: '#1f4a3a',
+              900: '#1a3d31',
+            },
+            rosehot: {
+              50: '#fff1f4',
+              100: '#ffe4eb',
+              200: '#fecdd8',
+              300: '#fda4bb',
+              400: '#fb6f9a',
+              500: '#f53d78',
+              600: '#d91b5b',
+            },
+            beige: {
+              50: '#fbf9f4',
+              100: '#f5f0e6',
+              200: '#eadcc9',
+              300: '#dec3a6',
+              400: '#d0a47f',
+            },
+            navy: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#162032',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="antialiased">
+
+  <!-- Petals container -->
+  <div id="petals" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="main-header">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 rounded-full md:rounded-3xl px-4 md:px-6 mt-3 md:mt-4 backdrop-blur-xl bg-white/70 dark:bg-navy-800/70 border border-[var(--surface-border)] shadow-sm transition-colors duration-300">
+        <a href="#" class="flex items-center gap-2 group" aria-label="JADIS — Accueil">
+          <div class="w-9 h-9 md:w-10 md:h-10 relative transition-transform duration-300 group-hover:rotate-6">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md">
+              <defs>
+                <radialGradient id="jadeGrad" cx="30%" cy="30%" r="80%">
+                  <stop offset="0%" stop-color="#a8e6c8" />
+                  <stop offset="50%" stop-color="#5aaa8a" />
+                  <stop offset="100%" stop-color="#2a7356" />
+                </radialGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1a3d31" flood-opacity="0.2" />
+                </filter>
+              </defs>
+              <!-- Corps jade -->
+              <ellipse cx="50" cy="56" rx="42" ry="38" fill="url(#jadeGrad)" filter="url(#softShadow)" />
+              <!-- Reflet -->
+              <ellipse cx="34" cy="38" rx="12" ry="8" fill="white" fill-opacity="0.35" transform="rotate(-20 34 38)" />
+              <!-- Petite feuille -->
+              <path d="M50 18 C46 8, 58 4, 62 14 C64 20, 56 22, 50 18 Z" fill="#3a8f6d" />
+              <!-- Yeux fermés -->
+              <path d="M30 56 Q38 62 46 56" stroke="#1a3d31" stroke-width="3" stroke-linecap="round" fill="none" />
+              <path d="M54 56 Q62 62 70 56" stroke="#1a3d31" stroke-width="3" stroke-linecap="round" fill="none" />
+              <!-- Joue -->
+              <ellipse cx="26" cy="62" rx="6" ry="4" fill="#fb6f9a" fill-opacity="0.35" />
+              <!-- Sourire -->
+              <path d="M42 68 Q50 75 58 68" stroke="#1a3d31" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+          <span class="text-xl md:text-2xl font-bold tracking-tight text-[var(--text-primary)]">JADIS</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#services" class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors">Les 5 piliers</a>
+          <a href="#companions" class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors">Compagnons</a>
+          <a href="#tech" class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors">Technologie</a>
+          <a href="#join" class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors">Rejoindre</a>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" aria-label="Basculer le mode sombre">
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden">
+    <!-- Blobs décoratifs -->
+    <div class="blob blob-jade w-72 h-72 md:w-[28rem] md:h-[28rem] top-[-5%] left-[-10%]"></div>
+    <div class="blob blob-rose w-64 h-64 md:w-[24rem] md:h-[24rem] bottom-[5%] right-[-10%]"></div>
+    <div class="blob blob-beige w-48 h-48 md:w-80 md:h-80 top-[30%] right-[15%] opacity-30 dark:opacity-10"></div>
+
+    <div class="relative z-10 mx-auto max-w-5xl text-center">
+      <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 dark:bg-navy-800/60 border border-[var(--surface-border)] backdrop-blur-sm shadow-sm mb-8">
+        <span class="w-2 h-2 rounded-full bg-jade-500 animate-pulse"></span>
+        <span class="text-xs md:text-sm font-medium text-[var(--text-secondary)]">Bientôt disponible sur iOS & Android</span>
+      </div>
+
+      <h1 class="reveal text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold mb-6 tracking-tight text-[var(--text-primary)]" style="transition-delay: 80ms;">
+        Ta prière,<br />
+        <span class="gradient-text">ton jardin.</span>
+      </h1>
+
+      <p class="reveal mx-auto max-w-2xl text-lg md:text-xl text-[var(--text-secondary)] mb-10" style="transition-delay: 160ms;">
+        JADIS est le premier écosystème de développement personnel islamique qui transforme tes prières et ton introspection en un jardin visuel unique. Tes efforts spirituels ne sont pas comptabilisés — ils prennent vie.
+      </p>
+
+      <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay: 240ms;">
+        <button class="btn btn-primary text-base px-8 py-4 w-full sm:w-auto" onclick="openModal()">
+          <span>🌿</span>
+          <span>Être averti du lancement</span>
+        </button>
+        <a href="#services" class="btn btn-secondary text-base px-8 py-4 w-full sm:w-auto">
+          Découvrir le sanctuaire
+        </a>
+      </div>
+
+      <!-- Visual hero : jade garden preview -->
+      <div class="reveal mt-16 md:mt-20 mx-auto max-w-3xl relative" style="transition-delay: 320ms;">
+        <div class="card relative overflow-hidden p-6 md:p-10 bg-gradient-to-br from-white/90 to-beige-50/90 dark:from-navy-800/90 dark:to-navy-900/90">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-rosehot-300/20 dark:bg-rosehot-500/10 rounded-full blur-2xl"></div>
+          <div class="absolute bottom-0 left-0 w-40 h-40 bg-jade-300/20 dark:bg-jade-500/10 rounded-full blur-2xl"></div>
+
+          <div class="relative grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            <!-- Widget tracker -->
+            <div class="col-span-2 md:col-span-2 bg-jade-50 dark:bg-jade-900/30 rounded-2xl p-4 border border-jade-100 dark:border-jade-800">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-jade-700 dark:text-jade-300 uppercase tracking-wider">Aujourd'hui</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-jade-500"></i>
+              </div>
+              <div class="flex justify-between gap-2">
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-jade-200 dark:bg-jade-700 flex items-center justify-center text-[10px] font-bold text-jade-800 dark:text-jade-100">F</div>
+                  <span class="text-[9px] text-[var(--text-secondary)]">Fajr</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-jade-500 text-white flex items-center justify-center text-[10px] font-bold">D</div>
+                  <span class="text-[9px] text-[var(--text-secondary)]">Dhuhr</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-jade-500 text-white flex items-center justify-center text-[10px] font-bold">A</div>
+                  <span class="text-[9px] text-[var(--text-secondary)]">Asr</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-jade-200 dark:bg-jade-700 flex items-center justify-center text-[10px] font-bold text-jade-800 dark:text-jade-100">M</div>
+                  <span class="text-[9px] text-[var(--text-secondary)]">Magh</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-8 h-8 rounded-full bg-jade-200 dark:bg-jade-700 flex items-center justify-center text-[10px] font-bold text-jade-800 dark:text-jade-100">I</div>
+                  <span class="text-[9px] text-[var(--text-secondary)]">Isha</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Widget humeur -->
+            <div class="bg-rosehot-50 dark:bg-rosehot-900/20 rounded-2xl p-4 border border-rosehot-100 dark:border-rosehot-800/30">
+              <span class="text-xs font-semibold text-rosehot-600 dark:text-rosehot-300 uppercase tracking-wider block mb-2">Le Reflet</span>
+              <div class="text-2xl">☺️</div>
+              <div class="text-xs text-[var(--text-secondary)] mt-1">Énergie : 78%</div>
+            </div>
+
+            <!-- Widget clés -->
+            <div class="bg-beige-100 dark:bg-beige-400/10 rounded-2xl p-4 border border-beige-200 dark:border-beige-400/20">
+              <span class="text-xs font-semibold text-beige-700 dark:text-beige-300 uppercase tracking-wider block mb-2">Miftah</span>
+              <div class="flex items-center gap-1 text-jade-600 dark:text-jade-400">
+                <i data-lucide="key-round" class="w-4 h-4"></i>
+                <span class="text-lg font-bold">12</span>
+              </div>
+              <div class="text-xs text-[var(--text-secondary)] mt-1">Clés collectées</div>
+            </div>
+
+            <!-- Jardin miniature -->
+            <div class="col-span-2 md:col-span-4 bg-gradient-to-r from-jade-100/60 via-beige-100/60 to-rosehot-100/60 dark:from-jade-900/30 dark:via-navy-700/30 dark:to-rosehot-900/20 rounded-2xl p-4 border border-[var(--surface-border)]">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-jade-700 dark:text-jade-300 uppercase tracking-wider">Le Jardin prospère</span>
+                <span class="text-xs text-[var(--text-secondary)]">Jour 14 · Streak 🔥</span>
+              </div>
+              <div class="flex items-end justify-center gap-2 md:gap-4 h-20">
+                <div class="w-3 md:w-4 h-10 bg-jade-500 rounded-t-full opacity-80"></div>
+                <div class="w-3 md:w-4 h-16 bg-jade-600 rounded-t-full"></div>
+                <div class="w-3 md:w-4 h-8 bg-rosehot-400 rounded-t-full"></div>
+                <div class="w-3 md:w-4 h-20 bg-jade-500 rounded-t-full relative">
+                  <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-rosehot-300 rounded-full"></div>
+                </div>
+                <div class="w-3 md:w-4 h-12 bg-jade-400 rounded-t-full opacity-90"></div>
+                <div class="w-3 md:w-4 h-6 bg-beige-400 rounded-t-full"></div>
+                <div class="w-3 md:w-4 h-14 bg-jade-600 rounded-t-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 : Les 5 services -->
+  <section id="services" class="relative py-20 md:py-32 px-4">
+    <div class="mx-auto max-w-6xl">
+      <div class="text-center mb-16 md:mb-20">
+        <span class="reveal pillar-badge mb-4">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          Le sanctuaire
+        </span>
+        <h2 class="reveal text-3xl md:text-5xl lg:text-6xl font-bold mt-4 text-[var(--text-primary)]" style="transition-delay: 80ms;">
+          Composé de 5 piliers.
+        </h2>
+        <p class="reveal mx-auto max-w-2xl mt-4 text-[var(--text-secondary)]" style="transition-delay: 160ms;">
+          Voici les outils qui t'accompagneront chaque jour. Tous sont interconnectés : ce que tu fais dans l'un fait évoluer les autres.
+        </p>
+        <div class="reveal section-divider" style="transition-delay: 200ms;"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <!-- Service 1 : Aujourd'hui -->
+        <article class="reveal card group lg:col-span-2">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-jade-100 dark:bg-jade-900/40 flex items-center justify-center text-jade-600 dark:text-jade-300 group-hover:scale-110 transition-transform">
+              <i data-lucide="calendar-check" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-semibold text-jade-600 dark:text-jade-400 uppercase tracking-wider">01</span>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold mb-2 text-[var(--text-primary)]">Aujourd'hui</h3>
+          <span class="text-sm font-medium text-rosehot-500 block mb-3">Le Tracking Sacré</span>
+          <p class="text-[var(--text-secondary)] text-sm md:text-base">
+            La colonne vertébrale de ta journée. Suis tes 5 prières et tes habitudes personnelles en un seul écran. Définis ta <span class="font-serif italic">Niyyah</span> dès le matin, et valide tes actions au fil de l'eau. Un tableau de bord épuré, sans culpabilité, juste une boussole pour ta journée.
+          </p>
+        </article>
+
+        <!-- Service 2 : Le Reflet -->
+        <article class="reveal card group" style="transition-delay: 100ms;">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-rosehot-100 dark:bg-rosehot-900/30 flex items-center justify-center text-rosehot-600 dark:text-rosehot-300 group-hover:scale-110 transition-transform">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-semibold text-rosehot-500 uppercase tracking-wider">02</span>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold mb-2 text-[var(--text-primary)]">Le Reflet</h3>
+          <span class="text-sm font-medium text-jade-500 block mb-3">L'Introspection</span>
+          <p class="text-[var(--text-secondary)] text-sm md:text-base">
+            Psychologie et spiritualité main dans la main. Fais un bilan rapide de ton humeur, ton énergie et ta concentration. Le Reflet analyse tes tendances et te prescrit automatiquement une leçon ou un conseil adapté.
+          </p>
+        </article>
+
+        <!-- Service 3 : Miftah -->
+        <article class="reveal card group" style="transition-delay: 150ms;">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-beige-200 dark:bg-beige-400/20 flex items-center justify-center text-beige-700 dark:text-beige-300 group-hover:scale-110 transition-transform">
+              <i data-lucide="key-round" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-semibold text-beige-600 dark:text-beige-300 uppercase tracking-wider">03</span>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold mb-2 text-[var(--text-primary)]">Miftah</h3>
+          <span class="text-sm font-medium text-jade-500 block mb-3">La Clé du Savoir</span>
+          <p class="text-[var(--text-secondary)] text-sm md:text-base">
+            Micro-apprentissage islamique. Accède à des leçons thématiques (Tazkiya, Aqida, Passerelles). Chaque quiz réussi te rapporte des Clés, la monnaie de l'application, pour débloquer de nouveaux compagnons spirituels.
+          </p>
+        </article>
+
+        <!-- Service 4 : Le Jardin -->
+        <article class="reveal card group lg:col-span-2" style="transition-delay: 200ms;">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-jade-100 dark:bg-jade-900/40 flex items-center justify-center text-jade-600 dark:text-jade-300 group-hover:scale-110 transition-transform">
+              <i data-lucide="trees" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-semibold text-jade-600 dark:text-jade-400 uppercase tracking-wider">04</span>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold mb-2 text-[var(--text-primary)]">Le Jardin</h3>
+          <span class="text-sm font-medium text-rosehot-500 block mb-3">Le Sanctuaire Visuel</span>
+          <p class="text-[var(--text-secondary)] text-sm md:text-base">
+            La preuve par l'image de ta progression. Un jardin 2D vivant qui évolue en temps réel. Chaque prière complétée, chaque jour de constance, chaque carte débloquée fait pousser un nouvel arbre, fleurir une roseraie ou briller un minaret. Il porte la lumière de ton parcours.
+          </p>
+        </article>
+
+        <!-- Service 5 : Cartes-Atouts -->
+        <article class="reveal card group lg:col-span-3" style="transition-delay: 250ms;">
+          <div class="flex flex-col md:flex-row md:items-start gap-6">
+            <div class="w-12 h-12 rounded-2xl bg-rosehot-100 dark:bg-rosehot-900/30 flex items-center justify-center text-rosehot-600 dark:text-rosehot-300 group-hover:scale-110 transition-transform shrink-0">
+              <i data-lucide="crown" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="text-xl md:text-2xl font-bold text-[var(--text-primary)]">Les Cartes-Atouts</h3>
+                <span class="text-xs font-semibold text-rosehot-500 uppercase tracking-wider">05</span>
+              </div>
+              <span class="text-sm font-medium text-jade-500 block mb-3">Tes Compagnons</span>
+              <p class="text-[var(--text-secondary)] text-sm md:text-base">
+                Collectionne les héros de l'Islam. Au lancement, découvre 5 Compagnons qui deviennent des fonctionnalités concrètes de ton téléphone. Équipe-les pour débloquer des super-pouvoirs quotidiens.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 : Les 5 compagnons -->
+  <section id="companions" class="relative py-20 md:py-32 px-4 overflow-hidden">
+    <div class="blob blob-jade w-96 h-96 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-30"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl">
+      <div class="text-center mb-16 md:mb-20">
+        <span class="reveal pillar-badge mb-4">
+          <i data-lucide="swords" class="w-3.5 h-3.5"></i>
+          Les bâtisseurs
+        </span>
+        <h2 class="reveal text-3xl md:text-5xl lg:text-6xl font-bold mt-4 text-[var(--text-primary)]" style="transition-delay: 80ms;">
+          Découvre les 5 premiers compagnons.
+        </h2>
+        <p class="reveal mx-auto max-w-2xl mt-4 text-[var(--text-secondary)]" style="transition-delay: 160ms;">
+          Chaque carte est un personnage historique qui t'offre un Atout utilitaire. Équipe-les dès le premier jour.
+        </p>
+        <div class="reveal section-divider" style="transition-delay: 200ms;"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 md:gap-6">
+        <!-- Bilal -->
+        <article class="reveal card text-center group p-6" style="transition-delay: 0ms;">
+          <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🕌</div>
+          <h3 class="text-lg font-bold mb-1 text-[var(--text-primary)]">Bilal ibn Rabah</h3>
+          <span class="text-xs font-semibold text-jade-500 uppercase tracking-wider block mb-3">L'Adhan personnalisé</span>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Réveille-toi avec l'appel du muezzin, réglé aux horaires de ta ville.
+          </p>
+        </article>
+
+        <!-- Mohammed ﷺ -->
+        <article class="reveal card text-center group p-6" style="transition-delay: 80ms;">
+          <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">☀️</div>
+          <h3 class="text-lg font-bold mb-1 text-[var(--text-primary)]">Mohammed ﷺ</h3>
+          <span class="text-xs font-semibold text-rosehot-500 uppercase tracking-wider block mb-3">Le Conseil du Matin</span>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Reçois chaque jour une Hikma ou un Hadith adapté à ton humeur du Reflet.
+          </p>
+        </article>
+
+        <!-- Ibrahim -->
+        <article class="reveal card text-center group p-6" style="transition-delay: 160ms;">
+          <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">📿</div>
+          <h3 class="text-lg font-bold mb-1 text-[var(--text-primary)]">Ibrahim</h3>
+          <span class="text-xs font-semibold text-beige-600 dark:text-beige-300 uppercase tracking-wider block mb-3">Le Tasbih Digital</span>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Compte tes Dhikrs avec des vibrations haptiques, disponible directement en widget.
+          </p>
+        </article>
+
+        <!-- Aïcha -->
+        <article class="reveal card text-center group p-6" style="transition-delay: 240ms;">
+          <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🌙</div>
+          <h3 class="text-lg font-bold mb-1 text-[var(--text-primary)]">Aïcha</h3>
+          <span class="text-xs font-semibold text-rosehot-500 uppercase tracking-wider block mb-3">Journal de Gratitude</span>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Note 3 raisons d'être reconnaissant chaque soir. Corrélation automatique avec ta progression.
+          </p>
+        </article>
+
+        <!-- Yusuf -->
+        <article class="reveal card text-center group p-6" style="transition-delay: 320ms;">
+          <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🛡️</div>
+          <h3 class="text-lg font-bold mb-1 text-[var(--text-primary)]">Yusuf</h3>
+          <span class="text-xs font-semibold text-jade-500 uppercase tracking-wider block mb-3">Mode Résilience</span>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Si tu rates une prière, reçois un message bienveillant et un plan de rattrapage doux.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4 : Technologie -->
+  <section id="tech" class="relative py-20 md:py-32 px-4">
+    <div class="mx-auto max-w-5xl">
+      <div class="reveal card overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-jade-200/30 dark:bg-jade-600/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-rosehot-200/30 dark:bg-rosehot-600/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"></div>
+
+        <div class="relative z-10 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="pillar-badge mb-4">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+              Au service du cœur
+            </span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-6 text-[var(--text-primary)]">
+              Du contenu authentique, généré et validé.
+            </h2>
+            <p class="text-[var(--text-secondary)] mb-6">
+              Pour nourrir le Reflet et Miftah, JADIS s'appuie sur une technologie de pointe connectée aux sources authentiques (Coran & Hadiths) pour générer des milliers de conseils, d'histoires et d'invocations.
+            </p>
+            <p class="text-[var(--text-secondary)]">
+              Chaque texte est ensuite relu par des spécialistes pour garantir une expérience spirituelle saine et éducative.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="card p-5 text-center hover:-translate-y-2">
+              <i data-lucide="book-open" class="w-8 h-8 mx-auto text-jade-500 mb-3"></i>
+              <div class="text-sm font-semibold text-[var(--text-primary)]">Sources authentiques</div>
+            </div>
+            <div class="card p-5 text-center hover:-translate-y-2">
+              <i data-lucide="brain-circuit" class="w-8 h-8 mx-auto text-rosehot-500 mb-3"></i>
+              <div class="text-sm font-semibold text-[var(--text-primary)]">IA éthique</div>
+            </div>
+            <div class="card p-5 text-center hover:-translate-y-2">
+              <i data-lucide="shield-check" class="w-8 h-8 mx-auto text-jade-500 mb-3"></i>
+              <div class="text-sm font-semibold text-[var(--text-primary)]">Validation humaine</div>
+            </div>
+            <div class="card p-5 text-center hover:-translate-y-2">
+              <i data-lucide="heart-handshake" class="w-8 h-8 mx-auto text-rosehot-500 mb-3"></i>
+              <div class="text-sm font-semibold text-[var(--text-primary)]">Bienveillance</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 : CTA Conversion -->
+  <section id="join" class="relative py-20 md:py-32 px-4 overflow-hidden">
+    <div class="blob blob-jade w-[30rem] h-[30rem] bottom-[-10%] right-[-10%] opacity-40"></div>
+    <div class="blob blob-rose w-[26rem] h-[26rem] top-[-10%] left-[-10%] opacity-40"></div>
+
+    <div class="relative z-10 mx-auto max-w-3xl text-center">
+      <span class="reveal pillar-badge mb-4">
+        <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+        Rejoins la liste
+      </span>
+      <h2 class="reveal text-3xl md:text-5xl lg:text-6xl font-bold mt-4 mb-6 text-[var(--text-primary)]" style="transition-delay: 80ms;">
+        Le jardin n'attend que toi.
+      </h2>
+      <p class="reveal mx-auto max-w-xl text-[var(--text-secondary)] mb-8" style="transition-delay: 160ms;">
+        Nous préparons la version de lancement pour bientôt. Rejoins la liste des premiers jardiniers et reçois :
+      </p>
+
+      <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4 mb-10" style="transition-delay: 240ms;">
+        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-jade-100 dark:bg-jade-900/40 text-jade-800 dark:text-jade-200 text-sm font-medium">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          Accès anticipé (bêta fermée)
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-rosehot-100 dark:bg-rosehot-900/30 text-rosehot-800 dark:text-rosehot-200 text-sm font-medium">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          Cartes exclusives offertes
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-beige-200 dark:bg-beige-400/20 text-beige-900 dark:text-beige-100 text-sm font-medium">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          Guide PDF offert
+        </div>
+      </div>
+
+      <form id="join-form" class="reveal max-w-md mx-auto" style="transition-delay: 320ms;" onsubmit="handleJoin(event)">
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <i data-lucide="mail" class="w-5 h-5 text-[var(--text-secondary)]"></i>
+          </div>
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="Ton adresse email"
+            class="input-field pl-12 pr-36 py-4"
+            aria-label="Adresse email"
+          />
+          <button type="submit" class="absolute right-2 top-2 bottom-2 btn btn-primary px-5 py-0 text-sm">
+            <span class="hidden sm:inline">Rejoindre</span>
+            <span class="sm:hidden">➜</span>
+          </button>
+        </div>
+        <p class="mt-3 text-xs text-[var(--text-secondary)]">
+          Pas de spam. Uniquement des nouvelles du jardin.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative py-12 px-4 border-t border-[var(--surface-border)]">
+    <div class="mx-auto max-w-6xl">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <defs>
+                <radialGradient id="jadeGradFooter" cx="30%" cy="30%" r="80%">
+                  <stop offset="0%" stop-color="#a8e6c8" />
+                  <stop offset="50%" stop-color="#5aaa8a" />
+                  <stop offset="100%" stop-color="#2a7356" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="50" cy="56" rx="42" ry="38" fill="url(#jadeGradFooter)" />
+              <ellipse cx="34" cy="38" rx="12" ry="8" fill="white" fill-opacity="0.35" transform="rotate(-20 34 38)" />
+              <path d="M50 18 C46 8, 58 4, 62 14 C64 20, 56 22, 50 18 Z" fill="#3a8f6d" />
+              <path d="M30 56 Q38 62 46 56" stroke="#1a3d31" stroke-width="3" stroke-linecap="round" fill="none" />
+              <path d="M54 56 Q62 62 70 56" stroke="#1a3d31" stroke-width="3" stroke-linecap="round" fill="none" />
+              <ellipse cx="26" cy="62" rx="6" ry="4" fill="#fb6f9a" fill-opacity="0.35" />
+              <path d="M42 68 Q50 75 58 68" stroke="#1a3d31" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+          <span class="text-lg font-bold text-[var(--text-primary)]">JADIS</span>
+        </div>
+
+        <p class="text-sm text-[var(--text-secondary)] text-center md:text-right">
+          Entre science et sagesse · Conçu avec <span class="text-rosehot-500">♥</span> pour la communauté.
+        </p>
+      </div>
+      <div class="mt-8 text-center text-xs text-[var(--text-secondary)] opacity-70">
+        © 2026 JADIS. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="email-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Fermer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 mx-auto mb-4 animate-float">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-lg">
+            <defs>
+              <radialGradient id="jadeGradModal" cx="30%" cy="30%" r="80%">
+                <stop offset="0%" stop-color="#a8e6c8" />
+                <stop offset="50%" stop-color="#5aaa8a" />
+                <stop offset="100%" stop-color="#2a7356" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="50" cy="56" rx="42" ry="38" fill="url(#jadeGradModal)" />
+            <ellipse cx="34" cy="38" rx="12" ry="8" fill="white" fill-opacity="0.35" transform="rotate(-20 34 38)" />
+            <path d="M50 18 C46 8, 58 4, 62 14 C64 20, 56 22, 50 18 Z" fill="#3a8f6d" />
+            <path d="M30 56 Q38 62 46 56" stroke="#1a3d31" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M54 56 Q62 62 70 56" stroke="#1a3d31" stroke-width="3" stroke-linecap="round" fill="none" />
+            <ellipse cx="26" cy="62" rx="6" ry="4" fill="#fb6f9a" fill-opacity="0.35" />
+            <path d="M42 68 Q50 75 58 68" stroke="#1a3d31" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+        <h3 id="modal-title" class="text-2xl font-bold text-[var(--text-primary)]">Sois averti du lancement</h3>
+        <p class="text-sm text-[var(--text-secondary)] mt-2">
+          Rejoins les premiers jardiniers et reçois ton guide gratuit.
+        </p>
+      </div>
+
+      <form id="modal-form" onsubmit="handleJoin(event)">
+        <label for="modal-email" class="sr-only">Adresse email</label>
+        <input
+          id="modal-email"
+          type="email"
+          name="email"
+          required
+          placeholder="Ton adresse email"
+          class="input-field mb-4"
+        />
+        <button type="submit" class="btn btn-primary w-full py-4">
+          <span>🌿</span>
+          <span>Rejoindre la communauté</span>
+        </button>
+      </form>
+
+      <div id="modal-success" class="hidden text-center py-4">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-jade-100 dark:bg-jade-900/40 flex items-center justify-center text-jade-600 dark:text-jade-300">
+          <i data-lucide="check" class="w-7 h-7"></i>
+        </div>
+        <h4 class="text-lg font-bold text-[var(--text-primary)]">Bienvenue dans le jardin !</h4>
+        <p class="text-sm text-[var(--text-secondary)] mt-1">On se retrouve très bientôt.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

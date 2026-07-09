@@ -1,0 +1,46 @@
+export type StepStatus = "past" | "current" | "locked";
+export type CardPosition = "left" | "right" | "bottom";
+
+export const SIZES = {
+  CIRCLE_PAST_LOCKED: 60,
+  CIRCLE_CURRENT: 76,
+  CARD_SIDE_WIDTH: 116,
+  CARD_BOTTOM_WIDTH: 220,
+  GAP: 14,
+  STEP_HEIGHT: 220,
+  MAX_CONTENT_WIDTH: 420,
+} as const;
+
+export const COLORS = {
+  pathStroke: "#1B4332",
+  circlePastBg: "#E7C268",
+  circleCurrentBg: "#1B4332",
+  circleLockedBg: "#EAE1DC",
+  circleCurrentBorder: "#FFB7D5",
+  circlePastBorder: "#012D1D",
+  circleLockedBorder: "#717973",
+  circleCurrentShadow: "#FD68B3",
+  circleDefaultShadow: "#012D1D",
+  checkIcon: "#012D1D",
+  lockIcon: "#717973",
+  currentCardBg: "#1B4332",
+  lockedCardBg: "rgba(234, 225, 220, 0.7)",
+  completedCardBg: "#FFFDF9",
+  currentCardBorder: "#FD68B3",
+  defaultCardBorder: "#012D1D",
+  badgeBg: "#FD68B3",
+  badgeText: "#FFFFFF",
+  levelText: "#717973",
+  titleCurrent: "#FFFFFF",
+  titleDefault: "#012D1D",
+  finalCardBg: "#B7F0DB",
+  finalCardBorder: "#2D6A4F",
+  finalCardShadow: "#012D1D",
+  finalIconBg: "rgba(255, 255, 255, 0.5)",
+  finalIcon: "#2D6A4F",
+  finalTitle: "#012D1D",
+  finalBody: "#1B4332",
+  bubbleBg: "#FFFDF9",
+  bubbleBorder: "#012D1D",
+  bubbleText: "#012D1D",
+} as const;

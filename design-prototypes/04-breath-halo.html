@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JADIS — Breath Halo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #FDF8F0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, sans-serif;
+    }
+    .stage {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .halo {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,222,128,0.15) 0%, transparent 70%);
+      animation: halo-breathe 3s ease-in-out infinite;
+    }
+    .halo-1 { width: 200px; height: 200px; }
+    .halo-2 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(245,61,120,0.06) 0%, transparent 70%);
+      animation-delay: 0.5s;
+    }
+    .halo-3 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(212,165,116,0.06) 0%, transparent 70%);
+      animation-delay: 1s;
+    }
+    @keyframes halo-breathe {
+      0%, 100% { transform: scale(0.9); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    .stone {
+      width: 120px;
+      height: 100px;
+      background: linear-gradient(135deg, #9DD5BF 0%, #72C0A3 50%, #3A8F72 100%);
+      border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%;
+      box-shadow: 0 20px 60px rgba(35,90,71,0.2);
+      animation: stone-breathe 3s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+    .stone::before {
+      content: '';
+      position: absolute;
+      top: 12%;
+      left: 12%;
+      width: 45%;
+      height: 18%;
+      background: rgba(255,255,255,0.35);
+      border-radius: 50%;
+      transform: rotate(-20deg);
+    }
+    @keyframes stone-breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .label {
+      position: absolute;
+      bottom: -60px;
+      text-align: center;
+      color: #292524;
+    }
+    .label h1 { font-size: 1.2rem; font-weight: 300; letter-spacing: 0.05em; }
+    .label p { color: #78716C; font-size: 0.8rem; margin-top: 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="halo halo-3"></div>
+    <div class="halo halo-2"></div>
+    <div class="halo halo-1"></div>
+    <div class="stone"></div>
+    <div class="label">
+      <h1>Halo de Jade</h1>
+      <p>Respiration lumineuse autour de la mascotte.</p>
+    </div>
+  </div>
+</body>
+</html>
