@@ -3,8 +3,8 @@ import Purchases, { LOG_LEVEL } from "react-native-purchases";
 
 // Clés API configurées depuis la console RevenueCat
 const REVENUECAT_API_KEYS = {
-  apple: "test_oNxsmRXcwUixBrjdrDfliIfJiDI", // Mettre à jour avec votre clé iOS réelle (appl_...) plus tard
-  google: "test_oNxsmRXcwUixBrjdrDfliIfJiDI", // Mettre à jour avec votre clé Android réelle (goog_...) plus tard
+  apple: process.env.EXPO_PUBLIC_REVENUECAT_APPLE_KEY || "", // Mettre à jour avec votre clé iOS réelle (appl_...) plus tard
+  google: process.env.EXPO_PUBLIC_REVENUECAT_GOOGLE_KEY || "", // Mettre à jour avec votre clé Android réelle (goog_...) plus tard
 };
 
 export interface SubscriptionStatus {
