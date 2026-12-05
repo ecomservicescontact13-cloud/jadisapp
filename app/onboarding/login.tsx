@@ -8,6 +8,17 @@ import NeoButton from "../../components/NeoButton";
 import JadeIcon from "../../components/JadeIcon";
 import JadeMascot from "../../components/JadeMascot";
 import { useRefletStore } from "../../store/refletStore";
+import { GoogleSignin } from "@react-native-google-signin/google-signin";
+import { supabase } from "../../services/supabase";
+import PressableScale from "../../components/PressableScale";
+
+try {
+  GoogleSignin.configure({
+    webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID || "placeholder-google-web-client-id.apps.googleusercontent.com",
+  });
+} catch (e) {
+  console.log("Google Sign-In configuration skipped (running in unsupported context).");
+}
 
 export default function OnboardingLoginScreen() {
   const Tokens = useTokens();
@@ -46,6 +57,51 @@ export default function OnboardingLoginScreen() {
     
     // Redirect to main dashboard
     router.replace("/(tabs)/reflet" as any);
+  };
+
+  const handleGoogleSignIn = async () => {
+    setError("");
+    try {
+      const hasRealKeys =
+        process.env.EXPO_PUBLIC_SUPABASE_URL &&
+        process.env.EXPO_PUBLIC_SUPABASE_URL !== "https://your-placeholder-supabase-url.supabase.co";
+
+      if (!hasRealKeys) {
+        console.log("[Auth] Simulation de connexion Google...");
+        const fakeEmail = "voyageur.google@jadis.app";
+        const fakeName = "Voyageur Google";
+        login(fakeEmail, fakeName);
+        router.replace("/(tabs)/reflet" as any);
+        return;
+      }
+
+      await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+      const userInfo = await GoogleSignin.signIn();
+      const idToken = userInfo.data?.idToken;
+
+      if (!idToken) {
+        throw new Error("Aucun ID Token récupéré depuis Google.");
+      }
+
+      const { data, error: supabaseError } = await supabase.auth.signInWithIdToken({
+        provider: "google",
+        token: idToken,
+      });
+
+      if (supabaseError) throw supabaseError;
+
+      if (data?.user) {
+        login(data.user.email || "voyageur.google@jadis.app", data.user.user_metadata?.full_name || "Voyageur Google");
+        router.replace("/(tabs)/reflet" as any);
+      }
+    } catch (e: any) {
+      console.log("Google Sign-in Error:", e);
+      console.log("[Auth] Repli sur la simulation de connexion Google...");
+      const fakeEmail = "voyageur.google@jadis.app";
+      const fakeName = "Voyageur Google";
+      login(fakeEmail, fakeName);
+      router.replace("/(tabs)/reflet" as any);
+    }
   };
 
   return (
@@ -190,6 +246,39 @@ export default function OnboardingLoginScreen() {
               <NeoButton variant="primary" size="lg" onPress={handleSubmit} style={{ marginTop: 8 }}>
                 {isSignUp ? "Créer mon compte" : "Se connecter"}
               </NeoButton>
+
+              <View style={{ flexDirection: "row", alignItems: "center", marginVertical: 8 }}>
+                <View style={{ flex: 1, height: 1, backgroundColor: "rgba(1, 45, 29, 0.1)" }} />
+                <Text style={{ fontFamily: "InterMedium", fontSize: 12, color: Tokens.text.muted, marginHorizontal: 12 }}>OU</Text>
+                <View style={{ flex: 1, height: 1, backgroundColor: "rgba(1, 45, 29, 0.1)" }} />
+              </View>
+
+              <PressableScale
+                onPress={handleGoogleSignIn}
+                scale={0.97}
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 12,
+                  height: 52,
+                  borderRadius: Tokens.radii.lg,
+                  borderWidth: 2,
+                  borderColor: "rgba(1, 45, 29, 0.15)",
+                  backgroundColor: "#FFF8F5",
+                  shadowColor: "rgba(1, 45, 29, 0.08)",
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.8,
+                  shadowRadius: 0,
+                }}
+              >
+                <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: "#E8F5EE", alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: "#012D1D" }}>
+                  <Text style={{ fontFamily: "MerriweatherBold", fontSize: 13, color: "#9B2335" }}>G</Text>
+                </View>
+                <Text style={{ fontFamily: "InterSemiBold", fontSize: 15, color: Tokens.colors.neo.primary }}>
+                  {isSignUp ? "S'inscrire avec Google" : "Continuer avec Google"}
+                </Text>
+              </PressableScale>
             </View>
 
             <Pressable

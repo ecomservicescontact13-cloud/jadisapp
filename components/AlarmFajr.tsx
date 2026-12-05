@@ -127,25 +127,25 @@ export default function AlarmFajr() {
             {offsetMode === "custom" && (
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 16, backgroundColor: "rgba(255,255,255,0.08)", borderRadius: 16, padding: 12, marginBottom: 16 }}>
                 <View style={{ alignItems: "center" }}>
-                  <Pressable onPress={() => setCustomHour((h) => (h + 1) % 24)} style={{ padding: 4 }}>
+                  <Pressable onPress={() => setCustomHour((h) => (h + 1) % 24)} accessibilityLabel="Augmenter l'heure" accessibilityRole="button" style={{ padding: 4 }}>
                     <JadeIcon variant="arrow" size={16} color="#FFFFFF" />
                   </Pressable>
                   <Text style={{ fontFamily: "InterBold", fontSize: 20, color: "#FFFFFF" }}>
                     {String(customHour).padStart(2, "0")}
                   </Text>
-                  <Pressable onPress={() => setCustomHour((h) => (h - 1 + 24) % 24)} style={{ padding: 4, transform: [{ rotate: "180deg" }] }}>
+                  <Pressable onPress={() => setCustomHour((h) => (h - 1 + 24) % 24)} accessibilityLabel="Diminuer l'heure" accessibilityRole="button" style={{ padding: 4, transform: [{ rotate: "180deg" }] }}>
                     <JadeIcon variant="arrow" size={16} color="#FFFFFF" />
                   </Pressable>
                 </View>
                 <Text style={{ fontFamily: "InterBold", fontSize: 20, color: "#FFFFFF" }}>:</Text>
                 <View style={{ alignItems: "center" }}>
-                  <Pressable onPress={() => setCustomMinute((m) => (m + 5) % 60)} style={{ padding: 4 }}>
+                  <Pressable onPress={() => setCustomMinute((m) => (m + 5) % 60)} accessibilityLabel="Augmenter les minutes" accessibilityRole="button" style={{ padding: 4 }}>
                     <JadeIcon variant="arrow" size={16} color="#FFFFFF" />
                   </Pressable>
                   <Text style={{ fontFamily: "InterBold", fontSize: 20, color: "#FFFFFF" }}>
                     {String(customMinute).padStart(2, "0")}
                   </Text>
-                  <Pressable onPress={() => setCustomMinute((m) => (m - 5 + 60) % 60)} style={{ padding: 4, transform: [{ rotate: "180deg" }] }}>
+                  <Pressable onPress={() => setCustomMinute((m) => (m - 5 + 60) % 60)} accessibilityLabel="Diminuer les minutes" accessibilityRole="button" style={{ padding: 4, transform: [{ rotate: "180deg" }] }}>
                     <JadeIcon variant="arrow" size={16} color="#FFFFFF" />
                   </Pressable>
                 </View>

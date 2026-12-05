@@ -13,6 +13,7 @@ import { useIntentionStore } from "../../store/intentionStore";
 import { useRefletStore } from "../../store/refletStore";
 import { useCardsStore } from "../../store/cardsStore";
 import { useSubscriptionStore } from "../../store/subscriptionStore";
+import { useTutorialStore } from "../../store/tutorialStore";
 import PremiumPaywall from "../../components/PremiumPaywall";
 import NeoButton from "../../components/NeoButton";
 import PressableScale from "../../components/PressableScale";
@@ -49,6 +50,7 @@ export default function ProfilScreen() {
     toggleSectionVisibility,
   } = useRefletStore();
   const { hasCard, selectedTheme, setSelectedTheme } = useCardsStore();
+  const { resetTutorials } = useTutorialStore();
 
   const refletScore = hasCompletedOnboarding ? getDailyScore() : null;
   const streak = Math.max(0, ...habits.map((h) => h.streak));
@@ -223,20 +225,12 @@ export default function ProfilScreen() {
                     Mode sombre
                   </Text>
                 </View>
-                <View
-                  style={{
-                    paddingHorizontal: 8,
-                    paddingVertical: 4,
-                    borderRadius: 12,
-                    backgroundColor: "rgba(217,174,82,0.12)",
-                    borderWidth: 1,
-                    borderColor: Tokens.colors.gold[600],
-                  }}
-                >
-                  <Text style={{ fontFamily: "InterSemiBold", fontSize: 11, color: Tokens.colors.gold[700] }}>
-                    Bientôt
-                  </Text>
-                </View>
+                <Switch
+                  value={isDark}
+                  onValueChange={toggleTheme}
+                  trackColor={{ false: "rgba(1,45,29,0.15)", true: Tokens.colors.neo.primary }}
+                  thumbColor="#FFFFFF"
+                />
               </View>
             </NeoCard>
           </View>
@@ -417,6 +411,17 @@ export default function ProfilScreen() {
           </View>
 
           <View style={{ gap: 12, marginTop: 12 }}>
+            <NeoButton
+              variant="tertiary"
+              size="lg"
+              onPress={() => {
+                resetTutorials();
+                alert("Le guide d'aide de l'application a été réinitialisé ! Retournez à l'accueil pour le visionner.");
+              }}
+              icon={<JadeIcon variant="star" size={18} color={Tokens.colors.neo.primary} />}
+              title="Revoir le guide de l'application"
+            />
+
             <NeoButton variant="secondary" size="lg" onPress={handleLogout}>
               Se déconnecter
             </NeoButton>

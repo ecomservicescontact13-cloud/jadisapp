@@ -75,7 +75,7 @@ const DEFAULT_HABITS: Habit[] = [
 export const useHabitStore = create<HabitState>()(
   persist(
     (set, get) => ({
-      habits: DEFAULT_HABITS,
+      habits: [],
       lastResetDate: new Date().toDateString(),
 
       addHabit: (habit) => {

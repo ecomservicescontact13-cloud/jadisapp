@@ -19,6 +19,8 @@ import {
   LESSONS,
 } from "../../../store/miftahStore";
 import { useRefletStore } from "../../../store/refletStore";
+import HelpTooltip from "../../../components/design/HelpTooltip";
+import { useTutorialStore } from "../../../store/tutorialStore";
 
 function Header({ keysBalance, onKeysPress }: { keysBalance: number; onKeysPress: () => void }) {
   const ThemeTokens = useTokens();
@@ -240,6 +242,7 @@ export default function MiftahScreen() {
   const getLessonStatus = useMiftahStore((s) => s.getLessonStatus);
   const { user } = useRefletStore();
   const { isPremium } = useSubscriptionStore();
+  const { hasSeenMiftah, setHasSeenMiftah, skipAllTutorials } = useTutorialStore();
 
   const hasPremiumAccess = isPremium || user?.isAdmin === true;
 
@@ -289,6 +292,19 @@ export default function MiftahScreen() {
             />
           </View>
         </ScrollView>
+        <HelpTooltip
+          visible={hasPremiumAccess && !hasSeenMiftah}
+          title="Miftah : La Clef de la Sagesse"
+          description="C'est ta carte au trésor spirituel. Termine chaque mini-leçon (psychologie et islam) pour débloquer des graines et des clés. Tu pourras acheter des cartes spéciales dans la Boutique !"
+          stepText="3/5"
+          icon="key"
+          colorTheme="gold"
+          onNext={() => {
+            setHasSeenMiftah(true);
+            router.push("/(tabs)/miftah/jardin" as any);
+          }}
+          onDismiss={skipAllTutorials}
+        />
       </SafeAreaView>
     </MiftahTreasureBackground>
   );

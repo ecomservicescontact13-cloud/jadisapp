@@ -23,6 +23,8 @@ import { usePrayerStore } from "../../store/prayerStore";
 import { useRefletAutoSync } from "../../hooks/useRefletAutoSync";
 import { useRefletStore } from "../../store/refletStore";
 import { useCardsStore } from "../../store/cardsStore";
+import HelpTooltip from "../../components/design/HelpTooltip";
+import { useTutorialStore } from "../../store/tutorialStore";
 
 const FRACTALS = [
   {
@@ -65,6 +67,7 @@ export default function AujourdhuiScreen() {
   const { habits } = useHabitStore();
   const { ownedCards } = useCardsStore();
   const { showFajrAlarm, showDhikrCounter, showFocusColere, showRituelSoir } = useRefletStore();
+  const { hasSeenToday, setHasSeenToday, skipAllTutorials } = useTutorialStore();
 
   const fractal = FRACTALS[new Date().getDate() % FRACTALS.length];
   const greeting = getGreeting();
@@ -282,85 +285,112 @@ export default function AujourdhuiScreen() {
           </View>
 
           <View style={{ flexDirection: "row", gap: 12, marginTop: 8 }}>
-            <NeoCard variant="green" shadow="jade" style={{ flex: 1 }}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                <View
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: 22,
-                    backgroundColor: Tokens.colors.neo.primary,
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <JadeIcon variant="bookOpen" size={22} color={Tokens.colors.white} />
-                </View>
-                <View>
-                  <Text
+            <PressableScale
+              onPress={() => {
+                alert("Commencez votre lecture quotidienne du Coran dans le tracker de rituels ci-dessous !");
+              }}
+              scale={0.97}
+              style={{ flex: 1 }}
+            >
+              <NeoCard variant="green" shadow="jade">
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                  <View
                     style={{
-                      fontFamily: "InterSemiBold",
-                      fontSize: 12,
-                      letterSpacing: 0.8,
-                      color: Tokens.colors.neo.primary,
-                      textTransform: "uppercase",
+                      width: 44,
+                      height: 44,
+                      borderRadius: 22,
+                      backgroundColor: Tokens.colors.neo.primary,
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
-                    Lecture
-                  </Text>
-                  <Text
-                    style={{
-                      fontFamily: "InterBold",
-                      fontSize: 16,
-                      color: Tokens.colors.neo.primary,
-                    }}
-                  >
-                    {quranPages} pages
-                  </Text>
+                    <JadeIcon variant="bookOpen" size={22} color={Tokens.colors.white} />
+                  </View>
+                  <View>
+                    <Text
+                      style={{
+                        fontFamily: "InterSemiBold",
+                        fontSize: 12,
+                        letterSpacing: 0.8,
+                        color: Tokens.colors.neo.primary,
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      Lecture
+                    </Text>
+                    <Text
+                      style={{
+                        fontFamily: "InterBold",
+                        fontSize: 16,
+                        color: Tokens.colors.neo.primary,
+                      }}
+                    >
+                      {quranPages} pages
+                    </Text>
+                  </View>
                 </View>
-              </View>
-            </NeoCard>
+              </NeoCard>
+            </PressableScale>
 
-            <NeoCard variant="soft" shadow="jade" style={{ flex: 1 }}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                <View
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: 22,
-                    backgroundColor: Tokens.colors.neo.secondary,
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <JadeIcon variant="miftah" size={22} color={Tokens.colors.white} />
-                </View>
-                <View>
-                  <Text
+            <PressableScale
+              onPress={() => router.push("/(tabs)/miftah" as any)}
+              scale={0.97}
+              style={{ flex: 1 }}
+            >
+              <NeoCard variant="soft" shadow="jade">
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                  <View
                     style={{
-                      fontFamily: "InterSemiBold",
-                      fontSize: 12,
-                      letterSpacing: 0.8,
-                      color: Tokens.colors.neo.secondary,
-                      textTransform: "uppercase",
+                      width: 44,
+                      height: 44,
+                      borderRadius: 22,
+                      backgroundColor: Tokens.colors.neo.secondary,
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
-                    Miftah
-                  </Text>
-                  <Text
-                    style={{
-                      fontFamily: "InterBold",
-                      fontSize: 16,
-                      color: Tokens.colors.neo.secondary,
-                    }}
-                  >
-                    Serein
-                  </Text>
+                    <JadeIcon variant="miftah" size={22} color={Tokens.colors.white} />
+                  </View>
+                  <View>
+                    <Text
+                      style={{
+                        fontFamily: "InterSemiBold",
+                        fontSize: 12,
+                        letterSpacing: 0.8,
+                        color: Tokens.colors.neo.secondary,
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      Miftah
+                    </Text>
+                    <Text
+                      style={{
+                        fontFamily: "InterBold",
+                        fontSize: 16,
+                        color: Tokens.colors.neo.secondary,
+                      }}
+                    >
+                      Serein
+                    </Text>
+                  </View>
                 </View>
-              </View>
-            </NeoCard>
+              </NeoCard>
+            </PressableScale>
           </View>
         </ScrollView>
+        <HelpTooltip
+          visible={!hasSeenToday}
+          title="Ton rituel quotidien"
+          description="Bienvenue sur Jadis ! C'est ici que tu suis tes prières quotidiennes, tes habitudes personnalisées (que tu crées toi-même) et ta Niyyah (intention du jour)."
+          stepText="1/5"
+          icon="prayer"
+          colorTheme="jade"
+          onNext={() => {
+            setHasSeenToday(true);
+            router.push("/(tabs)/reflet" as any);
+          }}
+          onDismiss={skipAllTutorials}
+        />
       </SafeAreaView>
     </View>
   );

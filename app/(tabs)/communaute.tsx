@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { View, Text, ScrollView, useWindowDimensions, TextInput, Pressable } from "react-native";
+import { View, Text, ScrollView, useWindowDimensions, TextInput, Pressable, Share } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTokens } from "../../components/design/useTokens";
 import FallingJadeBackground from "../../components/FallingJadeBackground";
@@ -19,6 +19,8 @@ import { useSubscriptionStore } from "../../store/subscriptionStore";
 import { useCommunityStore, CURRENT_USER, Buddy } from "../../store/communityStore";
 import { useRefletStore } from "../../store/refletStore";
 import { RefletDomain } from "../../types/reflet";
+import HelpTooltip from "../../components/design/HelpTooltip";
+import { useTutorialStore } from "../../store/tutorialStore";
 
 function useBelieverCount() {
   return useMemo(() => {
@@ -36,6 +38,7 @@ export default function CommunauteScreen() {
   const { width } = useWindowDimensions();
   const compact = width < 360;
   const believerCount = useBelieverCount();
+  const { hasSeenCommunaute, setHasSeenCommunaute, skipAllTutorials } = useTutorialStore();
 
   const [activeTab, setActiveTab] = useState<CommunityTab>("groups");
   
@@ -725,7 +728,15 @@ export default function CommunauteScreen() {
               variant="green"
               size="lg"
               icon={<JadeIcon variant="send" size={18} color={Tokens.colors.neo.primary} />}
-              onPress={() => {}}
+              onPress={async () => {
+                try {
+                  await Share.share({
+                    message: "Rejoins-moi sur Jadis, l'application de développement personnel et spirituel islamique : https://jadis.app",
+                  });
+                } catch (error) {
+                  console.error("Erreur de partage :", error);
+                }
+              }}
             />
           </View>
         </ScrollView>
@@ -734,6 +745,18 @@ export default function CommunauteScreen() {
           onClose={() => setChatVisible(false)}
           roomId={chatRoomId}
           roomName={chatRoomName}
+        />
+        <HelpTooltip
+          visible={hasPremiumAccess && !hasSeenCommunaute}
+          title="L'Oumma Jadis"
+          description="Félicitations, tu as terminé le guide de l'application ! C'est ici que tu peux rejoindre de petits groupes de soutien de 3 à 5 personnes sur les mêmes thèmes que toi, ou trouver un 'Buddy' du même archetype pour cheminer ensemble."
+          stepText="5/5"
+          icon="community"
+          colorTheme="jade"
+          onNext={() => {
+            setHasSeenCommunaute(true);
+          }}
+          onDismiss={skipAllTutorials}
         />
       </SafeAreaView>
     </View>

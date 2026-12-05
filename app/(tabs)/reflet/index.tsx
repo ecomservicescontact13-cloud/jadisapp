@@ -19,6 +19,9 @@ import { useHabitStore } from "../../../store/habitStore";
 import { useIntentionStore, DEFAULT_INTENTIONS } from "../../../store/intentionStore";
 import { useRefletAutoSync } from "../../../hooks/useRefletAutoSync";
 import { useReducedMotion } from "../../../hooks/useReducedMotion";
+import { useRouter } from "expo-router";
+import HelpTooltip from "../../../components/design/HelpTooltip";
+import { useTutorialStore } from "../../../store/tutorialStore";
 
 import { useSubscriptionStore } from "../../../store/subscriptionStore";
 import PremiumPaywall from "../../../components/PremiumPaywall";
@@ -59,6 +62,8 @@ export default function RefletScreen() {
   const { habits } = useHabitStore();
   const { selectedIntention, customIntentions } = useIntentionStore();
   const { isPremium } = useSubscriptionStore();
+  const { hasSeenReflet, setHasSeenReflet, skipAllTutorials } = useTutorialStore();
+  const router = useRouter();
 
   const hasPremiumAccess = isPremium || user?.isAdmin === true;
 
@@ -118,6 +123,19 @@ export default function RefletScreen() {
 
           <RefletDashboard />
         </ScrollView>
+        <HelpTooltip
+          visible={hasCompletedOnboarding && !hasSeenReflet}
+          title="Le Diagnostic de l'Âme"
+          description="C'est le reflet de tes actions. Réponds à 3 courtes questions chaque jour pour mettre à jour ta balance d'énergie spirituelle et mentale."
+          stepText="2/5"
+          icon="star"
+          colorTheme="rose"
+          onNext={() => {
+            setHasSeenReflet(true);
+            router.push("/(tabs)/miftah" as any);
+          }}
+          onDismiss={skipAllTutorials}
+        />
       </SafeAreaView>
     </View>
   );
